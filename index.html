@@ -1,0 +1,1690 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Me Leva Ali: encontre e ofereça caronas recorrentes para o trabalho.">
+  <meta name="theme-color" content="#0b3b8c"><title>Me Leva Ali | Caronas para o trabalho</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Sora:wght@600;700&display=swap">
+  <style>
+:root {
+  --blue-900: #0a2a5e;
+  --blue-700: #0b3b8c;
+  --blue-500: #1463d8;
+  --blue-100: #e5effd;
+  --green-700: #08754a;
+  --green-500: #12a86b;
+  --green-100: #e0f6ec;
+  --white: #ffffff;
+  --bg-soft: #f4f8fc;
+  --text: #1b2a41;
+  --muted: #56657c;
+  --border: #d8e1ee;
+  --error: #c62839;
+  --radius: 16px;
+  --shadow: 0 4px 20px rgba(10, 42, 94, 0.08);
+  --shadow-hover: 0 14px 36px rgba(10, 42, 94, 0.16);
+  --nav-height: 68px;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: var(--nav-height);
+}
+
+body {
+  font-family: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  line-height: 1.6;
+  color: var(--text);
+  background: var(--white);
+}
+
+h1, h2, h3 {
+  font-family: Sora, system-ui, sans-serif;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+  color: var(--blue-900);
+}
+
+a { color: inherit; text-decoration: none; }
+ul, ol { list-style: none; }
+[hidden] { display: none !important; }
+
+:focus-visible {
+  outline: 3px solid var(--green-500);
+  outline-offset: 2px;
+}
+
+.sprite {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+}
+
+.icon {
+  width: 1.25em;
+  height: 1.25em;
+  flex-shrink: 0;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.container {
+  width: min(100% - 32px, 1120px);
+  margin-inline: auto;
+}
+
+.container--narrow { max-width: 760px; }
+
+/* Botões */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 12px 22px;
+  border: 2px solid transparent;
+  border-radius: 999px;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s, background-color 0.2s;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-hover);
+}
+
+.btn--primary { background: var(--blue-500); color: var(--white); }
+.btn--primary:hover { background: var(--blue-700); }
+.btn--accent { background: var(--green-700); color: var(--white); }
+.btn--ghost { border-color: var(--blue-500); color: var(--blue-700); }
+.btn--ghost:hover { background: var(--blue-100); }
+.btn--outline { border-color: var(--border); background: var(--white); color: var(--blue-700); }
+.btn--small { min-height: 40px; padding: 7px 18px; }
+.btn--block { width: 100%; }
+
+/* Navbar */
+.navbar {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 20;
+  height: var(--nav-height);
+  background: rgba(255, 255, 255, 0.78);
+  border-bottom: 1px solid var(--border);
+  backdrop-filter: blur(10px);
+}
+
+.navbar__inner {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: 100%;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--blue-900);
+}
+
+.logo strong { color: var(--green-700); }
+
+.logo__mark {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  margin-right: 4px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, var(--blue-500), var(--green-500));
+  color: var(--white);
+}
+
+.navbar__toggle {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--white);
+  color: var(--blue-900);
+  font-size: 1.2rem;
+  cursor: pointer;
+}
+
+.menu {
+  position: absolute;
+  inset: var(--nav-height) 0 auto;
+  display: none;
+  flex-direction: column;
+  gap: 4px;
+  padding: 12px 16px 20px;
+  background: var(--white);
+  border-bottom: 1px solid var(--border);
+  box-shadow: var(--shadow);
+}
+
+.menu.is-open { display: flex; }
+.menu a:not(.btn) { display: block; padding: 10px 0; font-weight: 500; }
+.menu a:not(.btn):hover { color: var(--blue-500); }
+.menu .btn { width: 100%; }
+
+/* Hero */
+.hero { padding: calc(var(--nav-height) + 48px) 0 72px; background: radial-gradient(circle at 90% 10%, var(--green-100), transparent 45%), linear-gradient(160deg, var(--blue-100), var(--white) 75%); }
+.hero__inner { display: grid; gap: 40px; align-items: center; }
+.hero__text { animation: rise 0.7s ease both; }
+.hero h1 { margin: 16px 0; font-size: clamp(2.1rem, 5.5vw, 3.5rem); }
+.hero p { max-width: 52ch; color: var(--muted); }
+
+.badge {
+  display: inline-block;
+  padding: 6px 14px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--white);
+  font-size: 0.85rem;
+}
+
+.hero__actions {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 28px;
+}
+
+.route-card {
+  padding: 24px;
+  border-radius: 24px;
+  background: var(--white);
+  color: var(--text);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.25);
+  animation: rise 0.7s 0.2s ease both;
+}
+
+.route-card__title {
+  margin-bottom: 18px;
+  font-weight: 700;
+  color: var(--blue-900);
+}
+
+.route li {
+  position: relative;
+  display: flex;
+  gap: 14px;
+  padding: 0 0 22px 28px;
+}
+
+.route li::before {
+  content: "";
+  position: absolute;
+  top: 7px;
+  left: 0;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--blue-500);
+  box-shadow: 0 0 0 4px var(--blue-100);
+}
+
+.route li:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  top: 22px;
+  bottom: -4px;
+  left: 5px;
+  border-left: 2px dashed var(--border);
+}
+
+.route li:last-child::before {
+  background: var(--green-500);
+  box-shadow: 0 0 0 4px var(--green-100);
+}
+
+.route-card__footer {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px;
+  border-radius: 12px;
+  background: var(--green-100);
+  color: var(--green-700);
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+/* Seções e cards */
+.section { padding: 64px 0; }
+.section--soft { background: var(--bg-soft); }
+
+.section__header {
+  margin-bottom: 36px;
+  text-align: center;
+}
+
+.section__header h2 { font-size: clamp(1.7rem, 4vw, 2.3rem); }
+.section__header p { margin-top: 8px; color: var(--muted); }
+
+.grid {
+  display: grid;
+  gap: 20px;
+}
+
+.card {
+  padding: 24px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--white);
+  box-shadow: var(--shadow);
+  transition: transform 0.25s, box-shadow 0.25s, border-color 0.25s, opacity 0.5s;
+}
+
+.card:hover {
+  transform: translateY(-6px);
+  border-color: var(--blue-500);
+  box-shadow: var(--shadow-hover);
+}
+
+.card h3 { margin-bottom: 6px; font-size: 1.15rem; }
+.card > p { color: var(--muted); }
+
+.steps__number,
+.card__icon {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  margin-bottom: 16px;
+  border-radius: 14px;
+  background: var(--blue-100);
+  color: var(--blue-700);
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.card__icon--green { background: var(--green-100); color: var(--green-700); }
+
+/* Busca */
+.search {
+  display: grid;
+  gap: 16px;
+  margin-bottom: 24px;
+  padding: 20px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--white);
+  box-shadow: var(--shadow);
+}
+
+.results__count {
+  margin-bottom: 16px;
+  color: var(--muted);
+  font-weight: 500;
+}
+
+.driver {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  animation: rise 0.35s ease both;
+}
+
+.driver__head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.driver__avatar {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--blue-500), var(--green-500));
+  color: var(--white);
+  font-weight: 700;
+}
+
+.driver__head h3 { margin: 0; }
+.driver__city { color: var(--muted); font-size: 0.9rem; }
+
+.driver__details {
+  display: grid;
+  gap: 8px;
+  font-size: 0.93rem;
+}
+
+.driver__details div {
+  display: grid;
+  grid-template-columns: 76px 1fr;
+  gap: 8px;
+}
+
+.driver__details dt { color: var(--muted); }
+.driver__details dd { font-weight: 500; }
+
+.driver__price {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: auto;
+  padding-top: 14px;
+  border-top: 1px solid var(--border);
+}
+
+.tag {
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: var(--green-100);
+  color: var(--green-700);
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.driver__price strong {
+  font-size: 1.35rem;
+  color: var(--blue-700);
+}
+
+.empty {
+  padding: 40px 20px;
+  border: 2px dashed var(--border);
+  border-radius: var(--radius);
+  text-align: center;
+}
+
+.empty > .icon { font-size: 2.5rem; color: var(--blue-500); }
+.empty p { margin: 8px 0 20px; color: var(--muted); }
+
+/* Formulários */
+.form {
+  display: grid;
+  gap: 28px;
+  padding: 24px 20px;
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  background: var(--white);
+  box-shadow: var(--shadow);
+}
+
+fieldset { border: 0; min-width: 0; }
+
+legend {
+  width: 100%;
+  margin-bottom: 16px;
+  padding-bottom: 8px;
+  border-bottom: 2px solid var(--blue-100);
+  color: var(--blue-700);
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+
+.form__grid {
+  display: grid;
+  gap: 16px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.field label { font-size: 0.92rem; font-weight: 600; }
+.field label small { color: var(--muted); font-weight: 400; }
+
+.field input {
+  width: 100%;
+  min-height: 48px;
+  padding: 10px 14px;
+  border: 1.5px solid var(--border);
+  border-radius: 12px;
+  background: var(--white);
+  color: var(--text);
+  font: inherit;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.field input:focus {
+  outline: none;
+  border-color: var(--blue-500);
+  box-shadow: 0 0 0 4px var(--blue-100);
+}
+
+.field input[aria-invalid="true"] { border-color: var(--error); }
+
+.error {
+  display: block;
+  color: var(--error);
+  font-size: 0.83rem;
+}
+
+.error:empty { display: none; }
+
+.plans {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.plan { position: relative; cursor: pointer; }
+
+.plan input {
+  position: absolute;
+  opacity: 0;
+}
+
+.plan span {
+  display: block;
+  padding: 12px 4px;
+  border: 1.5px solid var(--border);
+  border-radius: 12px;
+  text-align: center;
+  font-weight: 600;
+  transition: 0.2s;
+}
+
+.plan input:checked + span {
+  border-color: var(--green-500);
+  background: var(--green-100);
+  color: var(--green-700);
+}
+
+.plan input:focus-visible + span {
+  outline: 3px solid var(--blue-500);
+  outline-offset: 2px;
+}
+
+.consent {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 0.92rem;
+}
+
+.consent input {
+  width: 20px;
+  height: 20px;
+  margin-top: 2px;
+  flex-shrink: 0;
+  accent-color: var(--green-700);
+}
+
+#consent-error { margin-top: -20px; }
+#plan-error { margin: -8px 0 12px; }
+
+/* Rodapé e toast */
+.footer {
+  padding: 28px 0;
+  background: var(--blue-900);
+  color: var(--white);
+  text-align: center;
+}
+
+.toast {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  left: 16px;
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 18px;
+  border-radius: 14px;
+  background: var(--green-700);
+  color: var(--white);
+  box-shadow: var(--shadow-hover);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(20px);
+  transition: 0.3s;
+}
+
+.toast.is-visible {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+/* Animações */
+.js .reveal { opacity: 0; translate: 0 24px; }
+
+.js .reveal.is-visible {
+  opacity: 1;
+  translate: 0 0;
+  transition: opacity 0.6s, translate 0.6s, transform 0.25s, box-shadow 0.25s;
+}
+
+@keyframes rise {
+  from { opacity: 0; translate: 0 18px; }
+  to { opacity: 1; translate: 0 0; }
+}
+
+@media (min-width: 640px) {
+  .hero__actions { flex-direction: row; }
+  .grid--3, .grid--4 { grid-template-columns: repeat(2, 1fr); }
+  .form { padding: 36px; }
+  .form__grid { grid-template-columns: repeat(2, 1fr); }
+  .field--full { grid-column: 1 / -1; }
+  .search { grid-template-columns: 1fr 1fr auto; align-items: end; }
+  .toast { left: auto; max-width: 420px; }
+}
+
+@media (min-width: 960px) {
+  .navbar__toggle { display: none; }
+
+  .menu {
+    position: static;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 28px;
+    padding: 0;
+    border: 0;
+    box-shadow: none;
+  }
+
+  .menu .btn { width: auto; }
+  .hero { padding: calc(var(--nav-height) + 88px) 0 104px; }
+  .hero__inner { grid-template-columns: 1.4fr 1fr; gap: 64px; }
+  .section { padding: 96px 0; }
+  .grid--3 { grid-template-columns: repeat(3, 1fr); }
+  .grid--4 { grid-template-columns: repeat(4, 1fr); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* Autenticação e integração */
+.auth-screen { min-height: calc(100vh - var(--nav-height)); padding: calc(var(--nav-height) + 42px) 0 64px; background: var(--bg-soft); }
+.auth-card { max-width: 680px; margin: 0 auto; padding: 24px; border: 1px solid var(--border); border-radius: 24px; background: var(--white); box-shadow: var(--shadow); }
+.auth-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 22px; }
+.auth-tab { min-height: 44px; border: 1px solid var(--border); border-radius: 12px; background: var(--bg-soft); color: var(--blue-700); font: inherit; font-weight: 700; cursor: pointer; }
+.auth-tab.is-active { border-color: var(--blue-500); background: var(--blue-100); }
+.auth-form { padding: 0; border: 0; box-shadow: none; }
+.auth-form[hidden], [hidden] { display: none !important; }
+.auth-message { min-height: 24px; margin-top: 16px; color: var(--green-700); font-weight: 600; }
+.auth-message.is-error, .is-error { color: var(--error); }
+.badge--blue { border-color: var(--blue-100); background: var(--blue-100); color: var(--blue-700); }
+.link-button { display: block; margin: 12px auto 0; border: 0; background: none; color: var(--blue-700); text-decoration: underline; cursor: pointer; font: inherit; }
+.choice { display: flex; align-items: center; gap: 10px; margin: 10px 0; color: var(--text); }
+.choice input { width: 18px; height: 18px; accent-color: var(--green-700); }
+.small { font-size: .85rem; }
+.muted { color: var(--muted); }
+#menu[hidden] { display: none; }
+select { width: 100%; min-height: 48px; padding: 10px 14px; border: 1.5px solid var(--border); border-radius: 12px; background: var(--white); color: var(--text); font: inherit; }
+@media (max-width: 639px) { .auth-card { padding: 18px; } }
+
+/* Cabeçalho e perfil */
+.logo { margin-right: auto; }
+.avatar-btn { order: 3; display: grid; place-items: center; flex-shrink: 0; width: 44px; height: 44px; border-radius: 50%; background: linear-gradient(135deg, var(--blue-500), var(--green-700)); color: var(--white); box-shadow: var(--shadow); transition: transform .2s, box-shadow .2s; }
+.avatar-btn:hover { transform: scale(1.08); box-shadow: 0 0 0 5px var(--blue-100); }
+.benefits { position: relative; display: grid; gap: 20px; margin-top: -32px; padding: 24px; border-radius: 24px; background: var(--white); box-shadow: var(--shadow-hover); }
+
+/* Autenticação em duas áreas */
+.auth-split { display: grid; gap: 20px; align-items: stretch; }
+.auth-split .auth-card { width: 100%; }
+.auth-visual { padding: 32px 24px; border-radius: 24px; background: linear-gradient(155deg, var(--blue-900), var(--blue-500) 65%, var(--green-700)); color: var(--white); }
+.auth-visual h1 { margin-bottom: 12px; color: var(--white); font-size: clamp(1.8rem, 4vw, 2.7rem); }
+.road { margin-top: 36px; }
+.road li { position: relative; padding: 0 0 30px 32px; }
+.road li::before { content: ""; position: absolute; left: 0; top: 6px; width: 14px; height: 14px; border: 3px solid var(--white); border-radius: 50%; }
+.road li:not(:last-child)::after { content: ""; position: absolute; left: 6px; top: 22px; bottom: 0; border-left: 2px dashed currentColor; }
+.auth-form:not([hidden]) { animation: rise .35s ease both; }
+.auth-message:not(:empty) { padding: 12px 14px; border-radius: 12px; background: var(--green-100); }
+.auth-message.is-error:not(:empty) { background: #fdecee; }
+#login-email, #signup-email, #login-password, #signup-password, #signup-password-confirm, #signup-name, #signup-cpf, #signup-phone { padding-left: 42px; background: var(--white) var(--ic) 14px center / 18px no-repeat; }
+#signup-name { --ic: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2356657c' stroke-width='2'%3E%3Ccircle cx='12' cy='8' r='4'/%3E%3Cpath d='M4 21c2-8 14-8 16 0'/%3E%3C/svg%3E"); }
+#login-email, #signup-email { --ic: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2356657c' stroke-width='2'%3E%3Cpath d='M3 5h18v14H3zM3 6l9 7 9-7'/%3E%3C/svg%3E"); }
+#login-password, #signup-password, #signup-password-confirm { --ic: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2356657c' stroke-width='2'%3E%3Cpath d='M5 11h14v10H5zM8 11V7a4 4 0 018 0v4'/%3E%3C/svg%3E"); }
+#signup-cpf { --ic: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2356657c' stroke-width='2'%3E%3Cpath d='M3 5h18v14H3zM7 10h5M7 14h10'/%3E%3C/svg%3E"); }
+#signup-phone { --ic: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2356657c' stroke-width='2'%3E%3Cpath d='M7 2h10v20H7zM11 18h2'/%3E%3C/svg%3E"); }
+
+/* Página de perfil */
+.profile { min-height: 100vh; padding: calc(var(--nav-height) + 32px) 0 64px; background: var(--bg-soft); animation: rise .4s ease both; }
+.profile > .container { display: grid; gap: 20px; max-width: 800px; }
+.profile-head { display: flex; flex-wrap: wrap; align-items: center; gap: 20px; padding: 28px; border-radius: 24px; background: linear-gradient(135deg, var(--blue-900), var(--blue-500)); color: var(--white); overflow-wrap: anywhere; }
+.profile-head h1 { color: var(--white); font-size: 1.6rem; }
+.profile-head .driver__avatar { width: 80px; height: 80px; border: 3px solid var(--white); font-size: 1.7rem; }
+.tabs { display: flex; gap: 8px; overflow-x: auto; padding: 4px; }
+.tabs .btn { flex-shrink: 0; }
+.tabs [aria-selected="true"] { background: var(--blue-500); color: var(--white); }
+.panel { display: grid; gap: 16px; }
+.actions { display: flex; flex-wrap: wrap; gap: 12px; }
+.btn:disabled { opacity: .6; cursor: wait; }
+@view-transition { navigation: auto; }
+@media (min-width: 640px) { .benefits { grid-template-columns: repeat(3, 1fr); } }
+@media (min-width: 960px) { .auth-split { grid-template-columns: 1fr 1.15fr; } .avatar-btn { margin-left: 16px; } .auth-visual { padding: 56px 44px; } }
+
+#profile-view { display: none; }
+body.vendo-perfil #profile-view { display: block; }
+body.vendo-perfil #app-content, body.vendo-perfil #auth-screen { display: none !important; }
+
+:root { --blue-900: oklch(0.29 0.11 264); --blue-700: oklch(0.4 0.17 263); --blue-500: oklch(0.5 0.2 262); --blue-100: oklch(0.955 0.022 250); --green-700: oklch(0.47 0.12 158); --green-500: oklch(0.64 0.15 158); --green-100: oklch(0.955 0.04 160); --bg-soft: oklch(0.985 0.005 245); --border: oklch(0.915 0.018 250); --radius: 18px; }
+.grad { background: linear-gradient(135deg, var(--blue-500), var(--green-500)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.route-card svg { margin-bottom: 18px; }
+.steps__number { border-radius: 50%; background: linear-gradient(135deg, var(--blue-500), var(--green-500)); color: #fff; }
+.footer { background: var(--white); color: var(--muted); border-top: 1px solid var(--border); }
+
+/* Perfil */
+.back { order: 2; }
+body:not(.vendo-perfil) .back, body.vendo-perfil .menu, body.vendo-perfil .navbar__toggle { display: none !important; }
+.logo__mark { border-radius: 50%; }
+body.vendo-perfil .avatar-btn { border: 2px solid var(--blue-500); background: var(--white); color: var(--blue-700); }
+.profile > .container { max-width: 1102px; }
+.profile-head { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: start; gap: 0 28px; padding: 0 36px 32px; border: 1px solid var(--border); background: var(--white); color: var(--muted); box-shadow: var(--shadow-hover); overflow: hidden; }
+.profile-head::before { content: ""; grid-column: 1 / -1; height: 128px; margin: 0 -36px; background: linear-gradient(150deg, var(--blue-900), var(--blue-500) 62%, var(--green-700)); }
+.profile-head h1 { color: var(--blue-900); font-size: 1.9rem; margin-top: 8px; }
+.profile-head .driver__avatar { position: relative; width: 112px; height: 112px; margin-top: -10px; border-width: 4px; font-size: 2rem; }
+#type, .profile-head .tag { display: inline-block; margin: 10px 8px 0 0; padding: 2px 12px; border-radius: 99px; font-size: .8rem; font-weight: 700; }
+#type { background: var(--blue-100); color: var(--blue-700); }
+.tabs { gap: 4px; padding: 8px; border: 1px solid var(--border); border-radius: 24px; background: var(--white); box-shadow: var(--shadow); }
+.tabs .btn { justify-content: flex-start; border: 0; border-radius: 14px; color: var(--muted); }
+.tabs [aria-selected="true"] { background: linear-gradient(135deg, var(--blue-500), var(--green-500)); color: #fff; }
+#logout { color: var(--error); background: transparent; }
+#profile-form { padding: 32px; gap: 20px; }
+.photo-box { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; padding: 16px; border: 1px solid var(--border); border-radius: 18px; background: var(--bg-soft); }
+.photo-box .btn { margin-left: auto; }
+.photo-box .driver__avatar { width: 64px; height: 64px; }
+#name, #phone, #account-email { padding-left: 44px; background: var(--white) var(--ic) 14px center / 18px no-repeat; }
+#name { --ic: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27%2356657c%27%20stroke-width%3D%271.8%27%3E%3Ccircle%20cx%3D%2712%27%20cy%3D%278%27%20r%3D%274%27/%3E%3Cpath%20d%3D%27M5%2021c0-9%2014-9%2014%200%27/%3E%3C/svg%3E"); }
+#phone { --ic: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27%2356657c%27%20stroke-width%3D%271.8%27%3E%3Cpath%20d%3D%27M5%203h4l2%205-3%202c1%203%203%205%206%206l2-3%205%202v4c-9%202-18-7-16-16z%27/%3E%3C/svg%3E"); }
+#account-email { --ic: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27%2356657c%27%20stroke-width%3D%271.8%27%3E%3Cpath%20d%3D%27M3%205h18v14H3zM3%207l9%206%209-6%27/%3E%3C/svg%3E"); background-color: var(--blue-100); color: var(--muted); }
+#profile-form .actions { justify-content: flex-end; }
+@media (max-width: 639px) { .profile-head { grid-template-columns: 1fr; } #profile-form { padding: 20px; } .back { font-size: .8rem; } }
+@media (min-width: 960px) {
+  #content { grid-template-columns: 270px minmax(0, 1fr); align-items: start; gap: 26px; }
+  .profile-head { grid-column: 1 / -1; }
+  .tabs { grid-area: 2 / 1; flex-direction: column; }
+  #logout { border-top: 1px solid var(--border); border-radius: 0; }
+  #content > [data-panel] { grid-area: 2 / 2; }
+}
+</style>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  </head>
+<body>
+  <header class="navbar">
+    <nav class="container navbar__inner" aria-label="Principal">
+      <a href="#inicio" class="logo"><span class="logo__mark"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6 7-11a7 7 0 10-14 0c0 5 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></span>Me Leva <strong>Ali</strong></a>
+      <button class="navbar__toggle" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu">☰</button>
+      <ul class="menu" id="menu" hidden>
+        <li><a href="#como-funciona">Como funciona</a></li><li><a href="#buscar">Encontrar carona</a></li>
+        <li><a href="#motorista">Cadastrar rota</a></li><li><button class="btn btn--outline btn--small" id="logout-button" type="button">Sair</button></li>
+      </ul>
+      <a class="btn btn--outline btn--small back" href="#inicio">← Voltar ao início</a>
+      <a class="avatar-btn" id="profile-button" href="#perfil" aria-label="Abrir perfil" title="Perfil" hidden><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg></a>
+    </nav>
+  </header>
+
+  <section class="auth-screen" id="auth-screen">
+    <div class="container auth-split">
+      <aside class="auth-visual"><h1>Bem-vindo ao Me Leva Ali</h1><p>Caronas recorrentes para o trabalho, combinadas direto pelo WhatsApp.</p>
+        <ul class="road"><li>Encontre quem sai perto de você</li><li>Combine horário e valor</li><li>Vão juntos para o trabalho</li></ul></aside>
+      <div class="auth-card">
+        <div class="auth-tabs"><button type="button" class="auth-tab is-active" data-auth-tab="login">Entrar</button><button type="button" class="auth-tab" data-auth-tab="signup">Criar conta</button></div>
+        <form id="login-form" class="form auth-form" novalidate>
+          <div class="field"><label for="login-email">E-mail</label><input id="login-email" type="email" autocomplete="email" required></div>
+          <div class="field"><label for="login-password">Senha</label><input id="login-password" type="password" autocomplete="current-password" minlength="6" required></div>
+          <button class="btn btn--primary btn--block" type="submit">Entrar na minha conta</button>
+          <button class="link-button" type="button" id="forgot-password">Esqueci minha senha</button>
+        </form>
+        <form id="signup-form" class="form auth-form" hidden novalidate>
+          <div class="form__grid">
+            <div class="field field--full"><label for="signup-name">Nome completo</label><input id="signup-name" autocomplete="name" maxlength="100" required></div>
+            <div class="field"><label for="signup-cpf">CPF</label><input id="signup-cpf" inputmode="numeric" maxlength="14" placeholder="000.000.000-00" required></div>
+            <div class="field"><label for="signup-phone">WhatsApp</label><input id="signup-phone" type="tel" autocomplete="tel" placeholder="(79) 99999-9999" required></div>
+            <div class="field field--full"><label for="signup-email">E-mail</label><input id="signup-email" type="email" autocomplete="email" required></div>
+            <div class="field"><label for="signup-password">Senha</label><input id="signup-password" type="password" autocomplete="new-password" minlength="6" required></div>
+            <div class="field"><label for="signup-password-confirm">Confirmar senha</label><input id="signup-password-confirm" type="password" autocomplete="new-password" minlength="6" required></div>
+          </div>
+          <fieldset><legend>Como deseja usar o Me Leva Ali?</legend>
+            <label class="choice"><input type="radio" name="tipo-conta" value="cliente" checked> Quero encontrar caronas (Cliente)</label>
+            <label class="choice"><input type="radio" name="tipo-conta" value="motorista"> Quero oferecer caronas (Motorista)</label>
+            <label class="choice"><input type="radio" name="tipo-conta" value="ambos"> Quero fazer os dois</label>
+          </fieldset>
+          <button class="btn btn--primary btn--block" type="submit">Criar minha conta</button>
+          <p class="muted small">Ao criar a conta, você concorda em usar a plataforma com responsabilidade e compartilhar apenas informações necessárias.</p>
+        </form>
+        <p class="auth-message" id="auth-message" role="status" aria-live="polite"></p>
+      </div>
+    </div>
+  </section>
+
+  <div id="app-content" hidden>
+    <main>
+      <section class="hero" id="inicio"><div class="container hero__inner"><div class="hero__text"><span class="badge">Caronas recorrentes para o trabalho</span><h1>Vá e volte do trabalho <span class="grad">dividindo o caminho.</span></h1><p>Economize no trajeto compartilhando caronas. Encontre quem mora perto de você e trabalha na mesma região — e combinem tudo direto pelo WhatsApp.</p><div class="hero__actions"><a href="#buscar" class="btn btn--accent">Encontrar carona</a><a href="#motorista" class="btn btn--ghost">Oferecer carona</a></div></div><div class="route-card"><svg viewBox="0 0 400 190" style="width:100%;border-radius:20px;background:var(--blue-100)" role="img" aria-label="Ilustração de um trajeto entre casa e trabalho"><path d="M0 48h400M0 96h400M0 144h400M80 0v190M160 0v190M240 0v190M320 0v190" stroke="#d8e1ee"/><path d="M52 140C110 140 96 72 168 72s70 44 128 28 44-48 54-52" fill="none" stroke="#fff" stroke-width="12" stroke-linecap="round"/><path d="M52 140C110 140 96 72 168 72s70 44 128 28 44-48 54-52" fill="none" style="stroke:var(--blue-500)" stroke-width="5" stroke-dasharray="10 6"/><circle cx="52" cy="140" r="11" fill="#fff" style="stroke:var(--blue-500)" stroke-width="5"/><path d="M350 52s-15-13-15-24a15 15 0 1130 0c0 11-15 24-15 24z" style="fill:var(--green-500)"/></svg><p class="route-card__title">Sua rotina, mais simples</p><ol class="route"><li><strong>Saída</strong><span>Encontre alguém perto de você</span></li><li><strong>Trajeto</strong><span>Combine horários e valores</span></li><li><strong>Chegada</strong><span>Vá junto para o trabalho</span></li></ol><div class="route-card__footer">Compartilhe o caminho, não os dados de acesso.</div></div></div></section>
+      <section class="section"><div class="container"><header class="section__header"><h2>Feito para a rotina de quem trabalha</h2><p>Menos gasto, menos estresse e companhia no caminho.</p></header><ul class="grid grid--4"><li class="card"><h3>Economia no dia a dia</h3><p>Divida o custo do trajeto com quem faz o mesmo caminho que você.</p></li><li class="card"><h3>Rotas recorrentes</h3><p>Planos diário, semanal ou mensal, com horários de ida e volta definidos.</p></li><li class="card"><h3>Contato direto</h3><p>Fale com o motorista pelo WhatsApp e combinem os detalhes sem intermediários.</p></li><li class="card"><h3>Dados protegidos</h3><p>As rotas só aparecem para quem tem conta, e CPF e e-mail nunca são exibidos.</p></li></ul></div></section>
+      <section class="section section--soft" id="como-funciona"><div class="container"><header class="section__header"><h2>Como funciona</h2><p>Quatro passos para sair de casa acompanhado.</p></header><ol class="grid grid--4"><li class="card"><span class="steps__number">1</span><h3>Cadastro</h3><p>Crie sua conta como cliente, motorista ou ambos.</p></li><li class="card"><span class="steps__number">2</span><h3>Rota</h3><p>Motoristas cadastram uma ou várias rotas.</p></li><li class="card"><span class="steps__number">3</span><h3>Busca</h3><p>Encontre trajetos compatíveis com sua rotina.</p></li><li class="card"><span class="steps__number">4</span><h3>Conversa</h3><p>Converse diretamente pelo WhatsApp.</p></li></ol></div></section>
+      <section class="section section--soft" id="buscar"><div class="container"><header class="section__header"><h2>Encontre sua carona</h2><p>Pesquise por cidade, bairro ou região de destino.</p></header>
+        <form class="search" id="search-form"><div class="field"><label for="search-destination">Destino</label><input id="search-destination" type="search" placeholder="Ex.: Centro, Distrito Industrial"></div><div class="field"><label for="search-origin">Bairro de saída <small>(opcional)</small></label><input id="search-origin" type="search" placeholder="Ex.: Grageru"></div><button type="reset" class="btn btn--outline">Limpar</button></form>
+        <p class="results__count" id="results-count" role="status"></p><div class="grid grid--3" id="results"></div><div class="empty" id="empty" hidden><h3>Nenhuma rota encontrada</h3><p>Tente outro termo ou volte mais tarde.</p></div>
+      </div></section>
+      <section class="section" id="motorista"><div class="container container--narrow"><header class="section__header"><h2>Cadastre uma rota</h2><p>Você poderá cadastrar outras rotas depois.</p></header>
+        <form class="form" id="driver-form" novalidate>
+          <fieldset><legend>Trajeto</legend><div class="form__grid">
+            <div class="field"><label for="city">Cidade</label><input id="city" maxlength="80" required></div>
+            <div class="field"><label for="neighborhood">Bairro de saída</label><input id="neighborhood" maxlength="80" required></div>
+            <div class="field"><label for="region">Região de destino</label><input id="region" maxlength="100" required></div>
+            <div class="field"><label for="address">Ponto de referência do destino</label><input id="address" maxlength="150" required></div>
+            <div class="field"><label for="departure">Horário de saída</label><input id="departure" type="time" required></div>
+            <div class="field"><label for="return-time">Horário de retorno</label><input id="return-time" type="time" required></div>
+            <div class="field"><label for="weekdays">Dias da semana</label><input id="weekdays" placeholder="Ex.: Segunda a sexta" maxlength="100" required></div>
+            <div class="field"><label for="trip-type">Tipo de viagem</label><select id="trip-type" required><option value="">Selecione</option><option value="Ida e volta">Ida e volta</option><option value="Somente ida">Somente ida</option><option value="Somente volta">Somente volta</option></select></div>
+          </div></fieldset>
+          <fieldset><legend>Veículo</legend><div class="form__grid">
+            <div class="field"><label for="brand">Marca</label><input id="brand" maxlength="40" required></div><div class="field"><label for="model">Modelo</label><input id="model" maxlength="60" required></div>
+            <div class="field"><label for="color">Cor</label><input id="color" maxlength="30" required></div><div class="field"><label for="plate">Placa</label><input id="plate" maxlength="8" placeholder="ABC1D23" required></div><div class="field"><label for="year">Ano</label><input id="year" type="number" min="1980" max="2035" required></div>
+          </div></fieldset>
+          <fieldset><legend>Plano e preço</legend><div class="plans"><label class="plan"><input type="radio" name="plan" value="Diário" required><span>Diário</span></label><label class="plan"><input type="radio" name="plan" value="Semanal"><span>Semanal</span></label><label class="plan"><input type="radio" name="plan" value="Mensal"><span>Mensal</span></label></div><div class="field"><label for="price">Valor (R$)</label><input id="price" type="number" min="1" max="50000" step="0.01" required></div></fieldset>
+          <label class="consent"><input type="checkbox" id="consent" required><span>Autorizo a exibição dos dados da rota, do veículo e do meu nome, e o contato pelo WhatsApp.</span></label>
+          <button type="submit" class="btn btn--primary btn--block">Publicar rota</button><p class="muted small" id="driver-message" role="status"></p>
+        </form>
+      </div></section>
+    </main>
+    <footer class="footer"><div class="container"><p>© Me Leva Ali</p><p class="small">Compartilhe trajetos com responsabilidade.</p></div></footer>
+  </div>
+  <main class="profile" id="profile-view"><div class="container">
+    <p id="status" role="status">Carregando seu perfil...</p>
+    <div id="content" class="panel" hidden>
+      <section class="profile-head"><span class="driver__avatar" id="initials" aria-hidden="true"></span><div><h1 id="name-title"></h1><p id="email"></p><p id="type"></p><span class="tag">● Conta conectada</span></div></section>
+      <div class="tabs" role="tablist"><button type="button" role="tab" class="btn btn--outline btn--small" id="tab-conta" data-tab="conta" aria-selected="true"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M5 21c0-9 14-9 14 0"/></svg>Minha conta</button><button type="button" role="tab" class="btn btn--outline btn--small" id="tab-viagens" data-tab="viagens" aria-selected="false"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="5"/><circle cx="12" cy="8" r="1.5"/><path d="M8 14l-4 7h16l-4-7"/></svg>Minhas viagens</button><button type="button" role="tab" class="btn btn--outline btn--small" id="tab-caronas" data-tab="caronas" aria-selected="false"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 16v-4l2-6h12l2 6v4zM4 12h16M7 16v3M17 16v3"/></svg>Minhas caronas</button><button type="button" role="tab" class="btn btn--outline btn--small" id="tab-config" data-tab="config" aria-selected="false"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="7"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></svg>Configurações</button><button class="btn btn--small" type="button" id="logout"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4H4v16h5M10 12h11M17 8l4 4-4 4"/></svg>Sair da conta</button></div>
+      <section role="tabpanel" aria-labelledby="tab-conta" data-panel="conta">
+        <form class="form" id="profile-form" novalidate><header><h2>Minhas informações</h2><p class="muted">Mantenha seus dados de contato atualizados.</p></header>
+          <div class="photo-box"><span class="driver__avatar" id="mini" aria-hidden="true"></span><div><strong>Foto de perfil</strong><p class="muted small">JPG ou PNG, até 2 MB.</p></div>
+            <button type="button" class="btn btn--outline btn--small" onclick="document.getElementById('photo').click()"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h4l2-3h6l2 3h4v11H3z"/><circle cx="12" cy="13" r="3"/></svg>Alterar foto</button><input id="photo" type="file" accept="image/jpeg,image/png" hidden></div>
+          <div class="form__grid">
+            <div class="field field--full"><label for="name">Nome completo</label><input id="name" autocomplete="name" maxlength="100"></div>
+            <div class="field"><label for="phone">WhatsApp</label><input id="phone" type="tel" autocomplete="tel" maxlength="16"></div>
+            <div class="field"><label for="account-email">E-mail da conta</label><input id="account-email" readonly><small class="muted">O e-mail não pode ser alterado por aqui.</small></div>
+          </div>
+          <div class="actions"><button class="btn btn--outline" type="reset">Cancelar</button><button class="btn btn--primary" type="submit" id="save">Salvar alterações</button></div>
+          <p class="auth-message" id="message" role="status"></p>
+        </form></section>
+      <section role="tabpanel" aria-labelledby="tab-viagens" data-panel="viagens" hidden><div class="empty"><h2>Histórico ainda não disponível</h2><p>O site ainda não registra viagens. Você pode buscar rotas e combinar pelo WhatsApp.</p><a class="btn btn--accent" href="#buscar">Encontrar carona</a></div></section>
+      <section role="tabpanel" aria-labelledby="tab-caronas" data-panel="caronas" class="panel" hidden></section>
+      <section role="tabpanel" aria-labelledby="tab-config" data-panel="config" hidden><form class="form" id="password-form"><h2>Alterar senha</h2><div class="field"><label for="new-password">Nova senha</label><input id="new-password" type="password" autocomplete="new-password" minlength="6" required></div><div class="field"><label for="confirm-password">Confirmar nova senha</label><input id="confirm-password" type="password" autocomplete="new-password" required></div><button class="btn btn--primary" type="submit">Salvar nova senha</button><p class="auth-message" id="password-message" role="status"></p></form></section>
+    </div>
+  </div></main>
+  <div class="toast" id="toast" role="status" aria-live="polite"><span id="toast-message"></span></div>
+<script>
+// Configuração única do Supabase (chave publicável, segura no navegador com RLS ativo)
+window.MLA = {
+  url: 'https://afxhqsxxyhppwjpefmmv.supabase.co',
+  key: 'sb_publishable_HRJCm_nitY6eDKChZhhUJw_PZ5RSvoX'
+};
+
+</script>
+<script>
+'use strict';
+
+// CONFIGURAÇÃO DO SUPABASE
+const { url: SUPABASE_URL, key: SUPABASE_ANON_KEY } = window.MLA;
+
+const $ = (s) => document.querySelector(s);
+
+const authScreen = $('#auth-screen');
+const appContent = $('#app-content');
+const authMessage = $('#auth-message');
+const loginForm = $('#login-form');
+const signupForm = $('#signup-form');
+const results = $('#results');
+const empty = $('#empty');
+
+const currency = new Intl.NumberFormat('pt-BR', {
+  style: 'currency',
+  currency: 'BRL'
+});
+
+let supabaseClient = null;
+let currentUser = null;
+let routesCache = [];
+
+function setMessage(element, message, error = false) {
+  element.textContent = message;
+  element.classList.toggle('is-error', error);
+}
+
+function digits(value) {
+  return String(value || '').replace(/\D/g, '');
+}
+
+function normalize(value) {
+  return String(value || '')
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase()
+    .trim();
+}
+
+function escapeText(value) {
+  return String(value ?? '');
+}
+
+function whatsappUrl(phone, name) {
+  let number = digits(phone);
+
+  if (number.length <= 11) {
+    number = `55${number}`;
+  }
+
+  const msg = `Olá, ${name || 'vi sua rota'}! Encontrei sua rota no Me Leva Ali e gostaria de conversar sobre a carona.`;
+
+  return `https://wa.me/${number}?text=${encodeURIComponent(msg)}`;
+}
+
+// ALTERNAR ENTRE LOGIN E CADASTRO
+function setAuthTab(tab) {
+  document.querySelectorAll('[data-auth-tab]').forEach(b => {
+    b.classList.toggle('is-active', b.dataset.authTab === tab);
+  });
+
+  loginForm.hidden = tab !== 'login';
+  signupForm.hidden = tab !== 'signup';
+
+  setMessage(authMessage, '');
+}
+
+document.querySelectorAll('[data-auth-tab]').forEach(b => {
+  b.addEventListener('click', () => setAuthTab(b.dataset.authTab));
+});
+
+// CONFIGURAÇÃO
+function requireConfig() {
+  if (!window.supabase?.createClient) {
+    throw new Error('A biblioteca do Supabase não carregou. Atualize a página e tente novamente.');
+  }
+
+  if (
+    SUPABASE_URL.startsWith('COLE_') ||
+    SUPABASE_ANON_KEY.startsWith('COLE_')
+  ) {
+    throw new Error('Configure a URL e a chave pública do Supabase no início do arquivo script.js.');
+  }
+
+  supabaseClient = window.supabase.createClient(
+    SUPABASE_URL,
+    SUPABASE_ANON_KEY
+  );
+}
+
+// LOGIN
+loginForm.addEventListener('submit', async (event) => {
+  event.preventDefault();
+
+  const button = loginForm.querySelector('button[type="submit"]');
+  button.disabled = true;
+
+  setMessage(authMessage, 'Entrando...');
+
+  try {
+    const { error } = await supabaseClient.auth.signInWithPassword({
+      email: $('#login-email').value.trim(),
+      password: $('#login-password').value
+    });
+
+    if (error) throw error;
+
+    await loadSession();
+
+  } catch (error) {
+    setMessage(authMessage, translateError(error), true);
+
+  } finally {
+    button.disabled = false;
+  }
+});
+
+// CADASTRO
+signupForm.addEventListener('submit', async (event) => {
+  event.preventDefault();
+
+  const button = signupForm.querySelector('button[type="submit"]');
+
+  const name = $('#signup-name').value.trim();
+  const cpf = digits($('#signup-cpf').value);
+  const phone = digits($('#signup-phone').value);
+  const email = $('#signup-email').value.trim();
+
+  const password = $('#signup-password').value;
+  const confirm = $('#signup-password-confirm').value;
+
+  const tipo = signupForm.querySelector(
+    'input[name="tipo-conta"]:checked'
+  )?.value;
+
+  if (name.split(/\s+/).length < 2) {
+    return setMessage(authMessage, 'Informe seu nome completo.', true);
+  }
+
+  if (cpf.length !== 11) {
+    return setMessage(authMessage, 'O CPF deve conter 11 números.', true);
+  }
+
+  if (phone.length < 10 || phone.length > 11) {
+    return setMessage(authMessage, 'Informe um WhatsApp com DDD.', true);
+  }
+
+  if (password.length < 6) {
+    return setMessage(authMessage, 'A senha precisa ter pelo menos 6 caracteres.', true);
+  }
+
+  if (password !== confirm) {
+    return setMessage(authMessage, 'As senhas não coincidem.', true);
+  }
+
+  button.disabled = true;
+  setMessage(authMessage, 'Criando sua conta...');
+
+  try {
+    const { data, error } = await supabaseClient.auth.signUp({
+      email,
+      password,
+
+      options: {
+        data: {
+          nome: name,
+          cpf,
+          telefone: phone,
+          tipo_conta: tipo
+        },
+
+        emailRedirectTo:
+          window.location.origin + window.location.pathname
+      }
+    });
+
+    if (error) throw error;
+
+    if (data.session) {
+      await loadSession();
+
+    } else {
+      setMessage(
+        authMessage,
+        'Cadastro iniciado! Enviamos um link de confirmação para seu e-mail. Confirme o endereço para conseguir entrar.'
+      );
+    }
+
+  } catch (error) {
+    setMessage(authMessage, translateError(error), true);
+
+  } finally {
+    button.disabled = false;
+  }
+});
+
+// RECUPERAÇÃO DE SENHA
+$('#forgot-password').addEventListener('click', async () => {
+  const email = $('#login-email').value.trim();
+
+  if (!email) {
+    return setMessage(
+      authMessage,
+      'Digite seu e-mail no campo acima para receber o link de recuperação.',
+      true
+    );
+  }
+
+  try {
+    const { error } =
+      await supabaseClient.auth.resetPasswordForEmail(email, {
+        redirectTo:
+          window.location.origin + window.location.pathname
+      });
+
+    if (error) throw error;
+
+    setMessage(
+      authMessage,
+      'Se esse e-mail estiver cadastrado, você receberá as instruções de recuperação.'
+    );
+
+  } catch (error) {
+    setMessage(authMessage, translateError(error), true);
+  }
+});
+
+// SAIR DA CONTA
+$('#logout-button').addEventListener('click', async () => {
+  const { error } = await supabaseClient.auth.signOut();
+
+  if (error) {
+    return alert(translateError(error));
+  }
+
+  currentUser = null;
+
+  appContent.hidden = true;
+  authScreen.hidden = false;
+
+  setAuthTab('login');
+});
+
+// TRADUZIR ERROS
+function translateError(error) {
+  const message = error?.message ||
+    'Não foi possível concluir a operação.';
+
+  if (/Invalid login credentials/i.test(message)) {
+    return 'E-mail ou senha incorretos. Se acabou de se cadastrar, confirme seu e-mail.';
+  }
+
+  if (/User already registered/i.test(message)) {
+    return 'Este e-mail já possui cadastro. Tente entrar.';
+  }
+
+  if (/duplicate key|unique constraint/i.test(message)) {
+    return 'Já existe uma conta cadastrada com esse CPF.';
+  }
+
+  if (/Email not confirmed/i.test(message)) {
+    return 'Confirme seu e-mail antes de entrar.';
+  }
+
+  return message;
+}
+
+// VERIFICAR SESSÃO
+async function loadSession() {
+  const { data, error } = await supabaseClient.auth.getSession();
+
+  if (error) throw error;
+
+  currentUser = data.session?.user || null;
+
+  authScreen.hidden = Boolean(currentUser);
+  appContent.hidden = !currentUser;
+  $('#menu').hidden = !currentUser;
+  $('#profile-button').hidden = !currentUser;
+
+  if (currentUser) {
+    await loadRoutes();
+    // Links vindos do perfil (ex.: index.html#buscar)
+    if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView();
+  }
+}
+
+// CRIAR CARD DE MOTORISTA
+function createCard(route) {
+  const article = document.createElement('article');
+  article.className = 'card driver';
+
+  const title = document.createElement('h3');
+  title.textContent = route.motorista_nome || 'Motorista';
+
+  const city = document.createElement('p');
+  city.className = 'driver__city';
+  city.textContent = route.cidade || '';
+
+  const details = document.createElement('dl');
+  details.className = 'driver__details';
+
+  const rows = [
+    ['Saída', route.bairro_origem],
+    [
+      'Destino',
+      `${route.regiao_destino || ''}${
+        route.endereco_destino
+          ? ' — ' + route.endereco_destino
+          : ''
+      }`
+    ],
+    [
+      'Horário',
+      `${route.horario_saida || '—'}${
+        route.horario_volta
+          ? ' / ' + route.horario_volta
+          : ''
+      }`
+    ],
+    ['Dias', route.dia_semana || 'Não informado'],
+    ['Tipo', route.tipo_viagem || 'Não informado'],
+    ['Veículo', route.veiculo_modelo || 'Não informado'],
+    ['Cor', route.veiculo_cor || 'Não informada']
+  ];
+
+  rows.forEach(([label, value]) => {
+    const div = document.createElement('div');
+
+    const dt = document.createElement('dt');
+    const dd = document.createElement('dd');
+
+    dt.textContent = label;
+    dd.textContent = escapeText(value);
+
+    div.append(dt, dd);
+    details.append(div);
+  });
+
+  const price = document.createElement('div');
+  price.className = 'driver__price';
+
+  const plan = document.createElement('span');
+  plan.className = 'tag';
+  plan.textContent = `Plano ${route.plano}`;
+
+  const amount = document.createElement('strong');
+  amount.textContent = currency.format(Number(route.valor || 0));
+
+  price.append(plan, amount);
+
+  const contact = document.createElement('a');
+
+  contact.className = 'btn btn--accent btn--block';
+  contact.textContent = 'Falar com motorista';
+
+  contact.href = whatsappUrl(
+    route.motorista_telefone,
+    route.motorista_nome
+  );
+
+  contact.target = '_blank';
+  contact.rel = 'noopener noreferrer';
+
+  article.append(
+    title,
+    city,
+    details,
+    price,
+    contact
+  );
+
+  return article;
+}
+
+// BUSCAR ROTAS NO SUPABASE
+async function loadRoutes() {
+  const { data, error } = await supabaseClient.rpc(
+    'buscar_rotas_ativas'
+  );
+
+  if (error) {
+    $('#results-count').textContent =
+      'Não foi possível carregar as rotas. Verifique se executou o SQL de integração.';
+
+    console.error(error);
+    return;
+  }
+
+  routesCache = data || [];
+
+  renderRoutes();
+}
+
+// FILTRAR RESULTADOS
+function renderRoutes() {
+  const destination = normalize(
+    $('#search-destination').value
+  );
+
+  const origin = normalize(
+    $('#search-origin').value
+  );
+
+  const found = routesCache.filter(r =>
+    (
+      !destination ||
+      normalize([
+        r.cidade,
+        r.regiao_destino,
+        r.endereco_destino
+      ].join(' ')).includes(destination)
+    ) &&
+    (
+      !origin ||
+      normalize([
+        r.cidade,
+        r.bairro_origem
+      ].join(' ')).includes(origin)
+    )
+  );
+
+  results.replaceChildren(
+    ...found.map(createCard)
+  );
+
+  $('#results-count').textContent =
+    `${found.length} ${
+      found.length === 1
+        ? 'rota encontrada'
+        : 'rotas encontradas'
+    }`;
+
+  empty.hidden = found.length > 0;
+}
+
+$('#search-form').addEventListener('input', renderRoutes);
+
+$('#search-form').addEventListener('reset', () => {
+  setTimeout(renderRoutes);
+});
+
+// CADASTRAR ROTA
+$('#driver-form').addEventListener('submit', async (event) => {
+  event.preventDefault();
+
+  const form = event.currentTarget;
+  const message = $('#driver-message');
+
+  if (!currentUser) {
+    return setMessage(
+      message,
+      'Entre na sua conta para cadastrar uma rota.',
+      true
+    );
+  }
+
+  const tipoConta = currentUser.user_metadata?.tipo_conta;
+
+  if (!['motorista', 'ambos'].includes(tipoConta)) {
+    return setMessage(
+      message,
+      'Sua conta está cadastrada apenas como cliente. Para oferecer caronas, será necessário habilitar o perfil de motorista.',
+      true
+    );
+  }
+
+  const required = [
+    ...form.querySelectorAll('input[required], select[required]')
+  ];
+
+  const invalid = required.find(el =>
+    (
+      el.type === 'radio'
+        ? !form.querySelector('input[name="plan"]:checked')
+        : el.type === 'checkbox'
+          ? !el.checked
+          : !el.value.trim()
+    )
+  );
+
+  if (invalid) {
+    setMessage(
+      message,
+      'Preencha todos os campos e marque a autorização.',
+      true
+    );
+
+    invalid.focus();
+    return;
+  }
+
+  const submit = form.querySelector('button[type="submit"]');
+
+  submit.disabled = true;
+  setMessage(message, 'Salvando rota...');
+
+  try {
+    const {
+      data: profile,
+      error: profileError
+    } = await supabaseClient
+      .from('motorista')
+      .select('id')
+      .eq('id', currentUser.id)
+      .single();
+
+    if (profileError) {
+      throw new Error(
+        'Não encontramos seu perfil de motorista. Saia e entre novamente; se persistir, confira o gatilho de cadastro no Supabase.'
+      );
+    }
+
+    const brand = $('#brand').value.trim();
+    const model = $('#model').value.trim();
+
+    const {
+      data: vehicle,
+      error: vehicleError
+    } = await supabaseClient
+      .from('veiculo_motorista')
+      .insert({
+        motorista_uuid: profile.id,
+        modelo: `${brand} ${model}`,
+        cor: $('#color').value.trim(),
+        placa: digits($('#plate').value).length === 7
+          ? $('#plate').value.trim().toUpperCase().replace('-', '')
+          : $('#plate').value.trim().toUpperCase(),
+        ano: $('#year').value
+      })
+      .select('id')
+      .single();
+
+    if (vehicleError) throw vehicleError;
+
+    const { error: routeError } =
+      await supabaseClient
+        .from('rotas')
+        .insert({
+          motorista_uuid: profile.id,
+          carro_uuid: vehicle.id,
+
+          cidade: $('#city').value.trim(),
+          bairro_origem: $('#neighborhood').value.trim(),
+          regiao_destino: $('#region').value.trim(),
+          endereco_destino: $('#address').value.trim(),
+
+          embarque: $('#neighborhood').value.trim(),
+          destino: $('#region').value.trim(),
+
+          horario_saida: $('#departure').value,
+          horario_volta: $('#return-time').value || null,
+
+          dia_semana: $('#weekdays').value.trim(),
+          tipo_viagem: $('#trip-type').value,
+
+          plano: form.querySelector(
+            'input[name="plan"]:checked'
+          ).value,
+
+          valor: Number($('#price').value),
+          ativo: true
+        });
+
+    if (routeError) {
+      await supabaseClient
+        .from('veiculo_motorista')
+        .delete()
+        .eq('id', vehicle.id);
+
+      throw routeError;
+    }
+
+    form.reset();
+
+    setMessage(
+      message,
+      'Rota publicada com sucesso! Ela já está disponível na busca.'
+    );
+
+    await loadRoutes();
+
+    $('#buscar').scrollIntoView({
+      behavior: 'smooth'
+    });
+
+  } catch (error) {
+    console.error(error);
+
+    setMessage(
+      message,
+      translateError(error),
+      true
+    );
+
+  } finally {
+    submit.disabled = false;
+  }
+});
+
+// MÁSCARA DE CPF
+const cpfInput = $('#signup-cpf');
+
+cpfInput.addEventListener('input', () => {
+  let v = digits(cpfInput.value).slice(0, 11);
+
+  if (v.length > 9) {
+    v = v.replace(
+      /^(\d{3})(\d{3})(\d{3})(\d{0,2}).*/,
+      '$1.$2.$3-$4'
+    );
+
+  } else if (v.length > 6) {
+    v = v.replace(
+      /^(\d{3})(\d{3})(\d{0,3}).*/,
+      '$1.$2.$3'
+    );
+
+  } else if (v.length > 3) {
+    v = v.replace(
+      /^(\d{3})(\d{0,3}).*/,
+      '$1.$2'
+    );
+  }
+
+  cpfInput.value = v;
+});
+
+// MÁSCARA DE TELEFONE
+$('#signup-phone').addEventListener('input', (e) => {
+  let v = digits(e.target.value).slice(0, 11);
+
+  if (v.length > 2) {
+    v = `(${v.slice(0, 2)}) ${v.slice(2)}`;
+  }
+
+  if (v.length > 10) {
+    v = `${v.slice(0, 10)}-${v.slice(10)}`;
+  }
+
+  e.target.value = v;
+});
+
+// MENU MOBILE
+const menu = $('#menu');
+const menuToggle = $('.navbar__toggle');
+
+menuToggle.addEventListener('click', () => {
+  const open = menu.classList.toggle('is-open');
+
+  menuToggle.setAttribute(
+    'aria-expanded',
+    String(open)
+  );
+});
+
+menu.addEventListener('click', e => {
+  if (e.target.closest('a')) {
+    menu.classList.remove('is-open');
+  }
+});
+
+// INICIALIZAÇÃO
+try {
+  requireConfig();
+
+  supabaseClient.auth.onAuthStateChange(
+    (_event, session) => {
+      currentUser = session?.user || null;
+
+      authScreen.hidden = Boolean(currentUser);
+      appContent.hidden = !currentUser;
+      menu.hidden = !currentUser;
+      $('#profile-button').hidden = !currentUser;
+
+      if (currentUser) {
+        setTimeout(() => loadRoutes(), 0);
+      }
+    }
+  );
+
+  loadSession().catch(error => {
+    setMessage(
+      authMessage,
+      translateError(error),
+      true
+    );
+  });
+
+} catch (error) {
+  setMessage(
+    authMessage,
+    error.message,
+    true
+  );
+}
+</script>
+<script>
+(() => {
+'use strict';
+const $ = (s) => document.querySelector(s);
+const digits = (v) => String(v || '').replace(/\D/g, '');
+const formatPhone = (v) => digits(v).slice(0, 11).replace(/^(\d{2})(\d)/, '($1) $2').replace(/(\d{4,5})(\d{4})$/, '$1-$2');
+let db, user, tables = [], saved = { nome: '', telefone: '' };
+
+function show(message, error = false) {
+  $('#message').textContent = message;
+  $('#message').classList.toggle('is-error', error);
+}
+function fill() {
+  $('#name').value = saved.nome;
+  $('#phone').value = formatPhone(saved.telefone);
+  $('#name-title').textContent = saved.nome;
+  const parts = saved.nome.trim().split(/\s+/);
+  $('#mini').textContent = $('#initials').textContent = ((parts[0]?.[0] || '') + (parts.length > 1 ? parts.at(-1)[0] : '')).toUpperCase();
+}
+async function loadRides() {
+  const box = $('[data-panel="caronas"]');
+  const { data, error } = await db.from('rotas')
+    .select('bairro_origem, regiao_destino, horario_saida, valor, ativo')
+    .eq('motorista_uuid', user.id);
+  const card = (title, text) => {
+    const el = document.createElement('article');
+    el.className = 'card';
+    el.append(Object.assign(document.createElement('h3'), { textContent: title }),
+      Object.assign(document.createElement('p'), { textContent: text }));
+    return el;
+  };
+  if (error) return box.replaceChildren(card('Não foi possível carregar', 'Atualize a página para tentar novamente.'));
+  if (!data.length) return box.replaceChildren(card('Nenhuma carona publicada', 'Publique sua primeira rota pela página inicial.'));
+  box.replaceChildren(...data.map(r => card(
+    `${r.bairro_origem || 'Origem'} para ${r.regiao_destino || 'destino'}`,
+    `Saída: ${r.horario_saida || 'não informada'}. Valor: ${Number(r.valor).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })}. ${r.ativo ? 'Ativa' : 'Inativa'}.`)));
+}
+async function init() {
+  db = supabaseClient;
+  const { data, error } = await db.auth.getSession();
+  if (error) throw error;
+  user = data.session?.user;
+  if (!user) return goHome();
+  const meta = user.user_metadata || {};
+  const type = meta.tipo_conta;
+  tables = type === 'ambos' ? ['cliente', 'motorista'] : [type === 'motorista' ? 'motorista' : 'cliente'];
+  const row = await db.from(tables[0]).select('nome, telefone').eq('id', user.id).maybeSingle();
+  if (row.error) console.error(row.error);
+  show(row.error ? 'Mostrando os dados da conta. O banco recusou a leitura do cadastro: ' + row.error.message : '', Boolean(row.error));
+  saved = { nome: row.data?.nome || meta.nome || '', telefone: row.data?.telefone || meta.telefone || '' };
+  $('#email').textContent = $('#account-email').value = user.email;
+  $('#type').textContent = ({ cliente: 'Passageiro', motorista: 'Motorista', ambos: 'Passageiro e motorista' }[type] || 'Tipo não informado');
+  const isDriver = tables.includes('motorista');
+  $('#tab-caronas').hidden = !isDriver;
+  fill();
+  paintAvatar(meta.avatar_url);
+  $('#status').hidden = true;
+  $('#content').hidden = false;
+  if (isDriver) await loadRides();
+}
+document.querySelectorAll('[data-tab]').forEach(tab => tab.addEventListener('click', () => {
+  document.querySelectorAll('[data-tab]').forEach(t => t.setAttribute('aria-selected', String(t === tab)));
+  document.querySelectorAll('[data-panel]').forEach(p => { p.hidden = p.dataset.panel !== tab.dataset.tab; });
+}));
+$('#phone').addEventListener('input', e => { e.target.value = formatPhone(e.target.value); });
+$('#profile-form').addEventListener('reset', e => { e.preventDefault(); fill(); show('Alterações descartadas.'); });
+$('#profile-form').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const values = { nome: $('#name').value.trim(), telefone: digits($('#phone').value) };
+  if (values.nome.split(/\s+/).length < 2) return show('Informe seu nome completo.', true);
+  if (values.telefone.length < 10 || values.telefone.length > 11) return show('Informe um WhatsApp com DDD.', true);
+  $('#save').disabled = true;
+  show('Salvando...');
+  try {
+    for (const table of tables) {
+      // .select() confirma a gravação: o RLS pode bloquear sem retornar erro
+      const { data, error } = await db.from(table).update(values).eq('id', user.id).select('id');
+      if (error || !data.length) throw error || new Error('Sem permissão de atualização');
+    }
+    const { error } = await db.auth.updateUser({ data: values });
+    if (error) throw error;
+    saved = values;
+    fill();
+    paintAvatar(user.user_metadata?.avatar_url);
+    show('✓ Perfil atualizado.');
+  } catch (error) {
+    console.error(error);
+    show('Não foi possível salvar tudo. Tente novamente.', true);
+  } finally {
+    $('#save').disabled = false;
+  }
+});
+$('#logout').addEventListener('click', async () => {
+  const { error } = await db.auth.signOut();
+  if (error) { $('#status').hidden = false; $('#status').textContent = 'Não foi possível sair. Tente novamente.'; return; }
+  goHome();
+});
+
+function paintAvatar(url) {
+  if (url) for (const id of ['#initials', '#mini']) $(id).replaceChildren(Object.assign(new Image(), { src: url, alt: '', style: 'width:100%;height:100%;border-radius:50%;object-fit:cover' }));
+}
+$('#photo').addEventListener('change', async (e) => {
+  const file = e.target.files[0];
+  if (!file) return;
+  if (!file.type.startsWith('image/') || file.size > 2 * 1024 * 1024) return show('Escolha uma imagem de até 2 MB.', true);
+  show('Enviando foto...');
+  const path = `${user.id}/avatar-${Date.now()}`;
+  const store = db.storage.from('avatars');
+  const sent = await store.upload(path, file, { contentType: file.type });
+  if (sent.error) return show('Não foi possível enviar a foto.', true);
+  const url = store.getPublicUrl(path).data.publicUrl;
+  const { error } = await db.auth.updateUser({ data: { avatar_url: url } });
+  if (error) return show('Não foi possível salvar a foto.', true);
+  paintAvatar(url);
+  show('✓ Foto atualizada.');
+});
+$('#password-form').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const out = $('#password-message');
+  const password = $('#new-password').value;
+  if (password.length < 6) return setMessage(out, 'Use pelo menos 6 caracteres.', true);
+  if (password !== $('#confirm-password').value) return setMessage(out, 'As senhas não coincidem.', true);
+  const { error } = await db.auth.updateUser({ password });
+  if (!error) e.target.reset();
+  setMessage(out, error ? 'Não foi possível alterar a senha.' : '✓ Senha alterada.', Boolean(error));
+});
+function goHome() {
+  document.body.classList.remove('vendo-perfil');
+  history.replaceState(null, '', location.pathname);
+}
+// Troca entre o site e o perfil dentro do mesmo arquivo
+function route() {
+  const open = location.hash === '#perfil';
+  document.body.classList.toggle('vendo-perfil', open);
+  if (!open) return document.getElementById(location.hash.slice(1))?.scrollIntoView();
+  scrollTo(0, 0);
+  show('');
+  $('#status').hidden = true;
+  init().catch(error => { console.error(error); $('#status').hidden = false; $('#status').textContent = 'Não foi possível carregar o perfil: ' + error.message; });
+}
+addEventListener('hashchange', route);
+supabaseClient?.auth.onAuthStateChange(event => { if (event === 'SIGNED_OUT') { goHome(); $('#content').hidden = true; } });
+if (supabaseClient && location.hash === '#perfil') route();
+})();
+
+</script>
+</body></html>
